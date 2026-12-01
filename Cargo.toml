@@ -4,3 +4,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+
+# Pinned external conformance checker — dev-only, never modified or vendored.
+# Used by the validation runner (examples/greader_check.rs) and validations/run.sh.
+[dev-dependencies]
+greader-compat-checker = "=0.2.0"

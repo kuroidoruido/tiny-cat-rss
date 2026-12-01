@@ -35,6 +35,7 @@ No HTML parsing: there is **no autodiscovery** — feed URLs are used exactly as
 | `utoipa` | OpenAPI schema for the per-user REST API ([rest-api.md](rest-api.md)): compile-time annotations, generates the document from Rust types and can serve a Swagger UI | kept |
 | `tracing` + `tracing-subscriber` | Structured logging | kept |
 | `rand` + `hex` | Random API tokens, salts, UUIDs | kept |
+| `greader-compat-checker` | **dev-dependency only**, pinned `=0.2.0`; black-box GReader conformance suite, run by `validations/run.sh` via `examples/greader_check.rs` | dev-only |
 
 Principles: `default-features = false` wherever possible, TLS via **rustls** (static binary), audit `cargo tree -d` + `cargo audit` in CI.
 - **RAM target: < 30 MB under load** (100+ feeds), measured in CI. Method on GitHub Actions: during the load test, sample the server process peak RSS from `/proc/<pid>/status` (`VmHWM`) — or wrap the server in `/usr/bin/time -v` and read "Maximum resident set size" — and assert < 30720 KB. See [delivery.md](delivery.md).

@@ -4,7 +4,7 @@
 
 ## Conformance checker
 
-`greader-compat-checker` is an **external crate** (<https://crates.io/crates/greader-compat-checker>, MIT), currently **v0.2.0** — pinned to that exact version in CI (`cargo install --locked greader-compat-checker@0.2.0`). Sources, the full rule table (`docs/tables/rules.csv`, **69 rules**) and documentation: <https://github.com/kuroidoruido/greader-compat-checker/> (docs site: <https://kuroidoruido.github.io/greader-compat-checker/>).
+`greader-compat-checker` is an **external crate** (<https://crates.io/crates/greader-compat-checker>, MIT), **v0.2.0** — pinned as a **dev-dependency** (`greader-compat-checker = "=0.2.0"` in `Cargo.toml`; never modified or vendored) and invoked by `validations/run.sh` through its public library API (`greader_compat_checker::run(Config)`, see `examples/greader_check.rs`). Sources, the full rule table (`docs/tables/rules.csv`, **69 rules**) and documentation: <https://github.com/kuroidoruido/greader-compat-checker/> (docs site: <https://kuroidoruido.github.io/greader-compat-checker/>).
 
 Usage — the checker runs against an already-running server; target-specific orchestration (docker, init, credentials, refresh interval) lives in the checker repo's `targets/`, not in this repo:
 
